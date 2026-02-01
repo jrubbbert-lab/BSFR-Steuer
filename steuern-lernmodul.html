@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deutsches Steuersystem – Interaktives Lernmodul</title>
+<style>
+:root {
+  --clr-primary: #1a365d;
+  --clr-primary-light: #2b6cb0;
+  --clr-accent: #e53e3e;
+  --clr-success: #38a169;
+  --clr-warn: #d69e2e;
+  --clr-bg: #f7fafc;
+  --clr-card: #ffffff;
+  --clr-text: #2d3748;
+  --clr-muted: #718096;
+  --clr-border: #e2e8f0;
+  --clr-est: #2b6cb0;
+  --clr-ust: #d69e2e;
+  --clr-kst: #9b2c2c;
+  --clr-gewst: #276749;
+  --clr-grund: #6b46c1;
+  --clr-prinzip: #b7791f;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,.1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+/* NAV */
+.topnav {
+  background: var(--clr-primary);
+  color: #fff;
+  padding: .75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-lg);
+}
+.topnav .brand { font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
+.topnav .brand span { color: #fbd38d; }
+.hamburger {
+  display: none; background: none; border: none; color: #fff;
+  font-size: 1.5rem; cursor: pointer; padding: .25rem;
+}
+.nav-links {
+  display: flex; gap: .25rem; flex-wrap: wrap; margin-left: auto;
+}
+.nav-links button {
+  background: transparent; border: 1px solid rgba(255,255,255,.2);
+  color: #fff; padding: .35rem .75rem; border-radius: 6px;
+  cursor: pointer; font-size: .82rem; transition: .2s;
+  white-space: nowrap;
+}
+.nav-links button:hover, .nav-links button.active {
+  background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.5);
+}
+.nav-links button.active { font-weight: 600; }
+.progress-bar-wrap {
+  position: fixed; top: 0; left: 0; right: 0; height: 4px;
+  background: rgba(0,0,0,.15); z-index: 101;
+}
+.progress-bar {
+  height: 100%; background: linear-gradient(90deg, #fbd38d, #f6ad55);
+  transition: width .4s ease; width: 0;
+}
+/* SIDEBAR mobile */
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5);
+  z-index: 200;
+}
+.sidebar-overlay.open { display: block; }
+.sidebar {
+  position: fixed; top: 0; left: -280px; width: 280px; height: 100%;
+  background: var(--clr-primary); z-index: 201; transition: left .3s;
+  padding: 1.5rem 1rem; overflow-y: auto;
+}
+.sidebar.open { left: 0; }
+.sidebar button {
+  display: block; width: 100%; text-align: left;
+  background: transparent; border: none; color: #fff;
+  padding: .6rem .75rem; border-radius: 6px; cursor: pointer;
+  font-size: .95rem; margin-bottom: .25rem; transition: .2s;
+}
+.sidebar button:hover, .sidebar button.active {
+  background: rgba(255,255,255,.15);
+}
+.sidebar .close-btn {
+  position: absolute; top: .75rem; right: .75rem;
+  background: none; border: none; color: #fff; font-size: 1.3rem;
+  cursor: pointer; width: auto;
+}
+/* MAIN */
+main {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1.5rem 4rem;
+}
+.page { display: none; animation: fadeIn .35s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* CARDS */
+.card {
+  background: var(--clr-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid var(--clr-primary);
+}
+.card h2 {
+  font-size: 1.5rem; margin-bottom: .75rem; color: var(--clr-primary);
+}
+.card h3 { font-size: 1.15rem; margin: 1rem 0 .5rem; color: var(--clr-primary-light); }
+.card p, .card li { margin-bottom: .5rem; }
+.card ul, .card ol { padding-left: 1.5rem; }
+/* MODULE COLORS */
+.card.est { border-left-color: var(--clr-est); }
+.card.est h2, .card.est h3 { color: var(--clr-est); }
+.card.ust { border-left-color: var(--clr-ust); }
+.card.ust h2, .card.ust h3 { color: var(--clr-ust); }
+.card.kst { border-left-color: var(--clr-kst); }
+.card.kst h2, .card.kst h3 { color: var(--clr-kst); }
+.card.gewst { border-left-color: var(--clr-gewst); }
+.card.gewst h2, .card.gewst h3 { color: var(--clr-gewst); }
+.card.grund { border-left-color: var(--clr-grund); }
+.card.grund h2, .card.grund h3 { color: var(--clr-grund); }
+.card.prinzip { border-left-color: var(--clr-prinzip); }
+.card.prinzip h2, .card.prinzip h3 { color: var(--clr-prinzip); }
+/* TAG */
+.tag {
+  display: inline-block; font-size: .72rem; font-weight: 600;
+  padding: .2rem .6rem; border-radius: 20px; color: #fff;
+  margin-bottom: .5rem; text-transform: uppercase; letter-spacing: .5px;
+}
+.tag.est { background: var(--clr-est); }
+.tag.ust { background: var(--clr-ust); }
+.tag.kst { background: var(--clr-kst); }
+.tag.gewst { background: var(--clr-gewst); }
+.tag.grund { background: var(--clr-grund); }
+.tag.prinzip { background: var(--clr-prinzip); }
+/* OVERVIEW GRID */
+.module-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem; margin-top: 1.5rem;
+}
+.module-tile {
+  background: var(--clr-card); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1.25rem; cursor: pointer;
+  transition: transform .2s, box-shadow .2s; border-left: 4px solid var(--clr-primary);
+  position: relative;
+}
+.module-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.module-tile h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+.module-tile p { font-size: .88rem; color: var(--clr-muted); }
+.module-tile .status-badge {
+  position: absolute; top: .75rem; right: .75rem;
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--clr-border); display: flex;
+  align-items: center; justify-content: center; font-size: .7rem;
+}
+.module-tile .status-badge.done {
+  background: var(--clr-success); border-color: var(--clr-success); color: #fff;
+}
+/* ACCORDION / GLOSSAR */
+.accordion { margin: .75rem 0; }
+.accordion-btn {
+  background: #edf2f7; border: none; width: 100%; text-align: left;
+  padding: .65rem 1rem; border-radius: 6px; cursor: pointer;
+  font-size: .92rem; font-weight: 600; color: var(--clr-primary);
+  display: flex; justify-content: space-between; align-items: center;
+  transition: background .2s;
+}
+.accordion-btn:hover { background: #e2e8f0; }
+.accordion-btn::after { content: '+'; font-size: 1.1rem; transition: .2s; }
+.accordion-btn.open::after { content: '\2212'; }
+.accordion-body {
+  max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .35s;
+  padding: 0 1rem; background: #f7fafc; border-radius: 0 0 6px 6px;
+  font-size: .9rem; line-height: 1.7;
+}
+.accordion-body.open { max-height: 600px; padding: .75rem 1rem; }
+/* QUIZ */
+.quiz-section { margin-top: 2rem; }
+.quiz-section h3 { margin-bottom: 1rem; }
+.quiz-q {
+  background: #f7fafc; border-radius: 8px; padding: 1.25rem;
+  margin-bottom: 1rem; border: 1px solid var(--clr-border);
+}
+.quiz-q p { font-weight: 600; margin-bottom: .75rem; }
+.quiz-q label {
+  display: block; padding: .45rem .75rem; border-radius: 6px;
+  cursor: pointer; transition: .15s; margin-bottom: .25rem; font-size: .92rem;
+}
+.quiz-q label:hover { background: #edf2f7; }
+.quiz-q label.correct { background: #c6f6d5; color: #22543d; }
+.quiz-q label.wrong { background: #fed7d7; color: #9b2c2c; }
+.quiz-feedback {
+  margin-top: .5rem; padding: .5rem .75rem; border-radius: 6px;
+  font-size: .88rem; display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct { background: #c6f6d5; color: #22543d; }
+.quiz-feedback.wrong { background: #fed7d7; color: #9b2c2c; }
+.btn {
+  display: inline-block; padding: .55rem 1.25rem; border: none;
+  border-radius: 6px; cursor: pointer; font-size: .92rem;
+  font-weight: 600; transition: .2s;
+}
+.btn-primary { background: var(--clr-primary); color: #fff; }
+.btn-primary:hover { background: var(--clr-primary-light); }
+.btn-success { background: var(--clr-success); color: #fff; }
+.btn-success:hover { opacity: .9; }
+.btn-outline {
+  background: transparent; border: 2px solid var(--clr-primary);
+  color: var(--clr-primary);
+}
+.btn-outline:hover { background: var(--clr-primary); color: #fff; }
+/* CALCULATOR */
+.calc-wrap {
+  background: #f7fafc; padding: 1.25rem; border-radius: 8px;
+  border: 1px solid var(--clr-border); margin: 1rem 0;
+}
+.calc-wrap label {
+  display: block; font-weight: 600; font-size: .88rem;
+  margin-bottom: .25rem; margin-top: .75rem;
+}
+.calc-wrap label:first-child { margin-top: 0; }
+.calc-wrap input, .calc-wrap select {
+  width: 100%; padding: .5rem .75rem; border: 1px solid var(--clr-border);
+  border-radius: 6px; font-size: .95rem;
+}
+.calc-result {
+  margin-top: 1rem; padding: 1rem; background: var(--clr-primary);
+  color: #fff; border-radius: 8px; font-size: 1rem;
+}
+.calc-result .big { font-size: 1.5rem; font-weight: 700; }
+.calc-detail { font-size: .85rem; opacity: .85; margin-top: .35rem; }
+/* TABLE */
+.styled-table {
+  width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem;
+}
+.styled-table th {
+  background: var(--clr-primary); color: #fff; padding: .6rem .75rem;
+  text-align: left;
+}
+.styled-table td {
+  padding: .55rem .75rem; border-bottom: 1px solid var(--clr-border);
+}
+.styled-table tr:nth-child(even) { background: #f7fafc; }
+/* FOOTER NAV */
+.page-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--clr-border);
+}
+/* HERO */
+.hero {
+  text-align: center; padding: 2.5rem 1rem;
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-light));
+  color: #fff; border-radius: var(--radius); margin-bottom: 2rem;
+}
+.hero h1 { font-size: 2rem; margin-bottom: .5rem; }
+.hero p { font-size: 1.05rem; opacity: .9; max-width: 600px; margin: 0 auto; }
+/* PROGRESS OVERVIEW */
+.progress-overview {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--clr-card); padding: 1rem 1.5rem; border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-bottom: 2rem;
+}
+.progress-ring { position: relative; width: 60px; height: 60px; flex-shrink: 0; }
+.progress-ring svg { transform: rotate(-90deg); }
+.progress-ring circle {
+  fill: none; stroke-width: 5;
+}
+.progress-ring .bg { stroke: var(--clr-border); }
+.progress-ring .fg { stroke: var(--clr-success); stroke-linecap: round; transition: stroke-dashoffset .6s ease; }
+.progress-ring .label {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; font-weight: 700; font-size: .85rem;
+}
+.progress-text { font-size: .92rem; }
+.progress-text strong { color: var(--clr-primary); }
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: block; margin-left: auto; }
+  main { padding: 0 1rem 3rem; margin-top: 1rem; }
+  .hero { padding: 1.75rem 1rem; }
+  .hero h1 { font-size: 1.5rem; }
+  .module-grid { grid-template-columns: 1fr; }
+  .page-footer { flex-direction: column; gap: .75rem; }
+}
+@media (min-width: 769px) {
+  .sidebar-overlay, .sidebar { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar-wrap"><div class="progress-bar" id="globalProgress"></div></div>
+
+<!-- NAV -->
+<nav class="topnav">
+  <button class="hamburger" id="menuBtn" aria-label="Menu">&#9776;</button>
+  <div class="brand">Steuer<span>Wissen</span></div>
+  <div class="nav-links" id="navLinks"></div>
+</nav>
+
+<!-- MOBILE SIDEBAR -->
+<div class="sidebar-overlay" id="sidebarOverlay">
+  <div class="sidebar" id="sidebar">
+    <button class="close-btn" id="closeSidebar">&times;</button>
+    <div id="sidebarLinks"></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ==================== PAGE: HOME ==================== -->
+<div class="page" id="page-home">
+  <div class="hero">
+    <h1>Das deutsche Steuersystem</h1>
+    <p>Interaktives Lernmodul mit Quizfragen, Berechnungen und vertiefenden Erklarungen</p>
+  </div>
+
+  <div class="progress-overview" id="progressOverview">
+    <div class="progress-ring">
+      <svg width="60" height="60"><circle class="bg" cx="30" cy="30" r="25"/><circle class="fg" id="progressCircle" cx="30" cy="30" r="25" stroke-dasharray="157" stroke-dashoffset="157"/></svg>
+      <div class="label" id="progressLabel">0%</div>
+    </div>
+    <div class="progress-text">
+      <strong id="progressCount">0 von 6</strong> Modulen abgeschlossen<br>
+      <span style="font-size:.82rem;color:var(--clr-muted)">Dein Fortschritt wird automatisch gespeichert.</span>
+    </div>
+    <button class="btn btn-outline" style="margin-left:auto;font-size:.8rem" onclick="resetProgress()">Zurucksetzen</button>
+  </div>
+
+  <h2 style="margin-bottom:.25rem">Inhaltsverzeichnis</h2>
+  <p style="color:var(--clr-muted);margin-bottom:1rem;font-size:.92rem">Wahle ein Modul, um mit dem Lernen zu beginnen.</p>
+
+  <div class="module-grid" id="moduleGrid"></div>
+</div>
+
+<!-- ==================== PAGE: GRUNDLAGEN ==================== -->
+<div class="page" id="page-grundlagen">
+  <span class="tag prinzip">Grundlagen</span>
+  <div class="card prinzip">
+    <h2>Was sind Steuern?</h2>
+    <p>Steuern sind <strong>Geldleistungen</strong>, die der Staat von seinen Burgern und Unternehmen erhebt, ohne eine direkte Gegenleistung dafur zu erbringen. Sie dienen der Finanzierung offentlicher Aufgaben und sind die wichtigste Einnahmequelle des Staates.</p>
+
+    <h3>Merkmale von Steuern</h3>
+    <ul>
+      <li><strong>Geldleistung:</strong> Steuern werden immer in Geld entrichtet</li>
+      <li><strong>Keine Gegenleistung:</strong> Anders als bei Gebuhren gibt es keine direkte Gegenleistung</li>
+      <li><strong>Zwangsabgabe:</strong> Steuern werden hoheitlich erhoben, Zahlung ist Pflicht</li>
+      <li><strong>Zur Erzielung von Einnahmen:</strong> Hauptzweck ist die Staatsfinanzierung</li>
+    </ul>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">Was ist der Unterschied zwischen Steuern, Gebuhren und Beitragen?</button>
+      <div class="accordion-body">
+        <p><strong>Steuern:</strong> Keine direkte Gegenleistung (z.B. Einkommensteuer).</p>
+        <p><strong>Gebuhren:</strong> Zahlung fur eine konkrete staatliche Leistung (z.B. Passgebuhr, Baugenehmigung).</p>
+        <p><strong>Beitrage:</strong> Zahlung fur die Moglichkeit der Inanspruchnahme einer Leistung (z.B. Erschliessungsbeitrag, Kammerbeitrag).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card prinzip">
+    <h2>Wer zahlt Steuern?</h2>
+    <p>Grundsatzlich ist jede naturliche und juristische Person in Deutschland steuerpflichtig. Die Steuerpflicht richtet sich nach verschiedenen Kriterien:</p>
+    <ul>
+      <li><strong>Naturliche Personen:</strong> Alle Menschen mit Wohnsitz oder gewohnlichem Aufenthalt in Deutschland (unbeschrankte Steuerpflicht)</li>
+      <li><strong>Juristische Personen:</strong> Kapitalgesellschaften (GmbH, AG), Vereine, Stiftungen mit Sitz oder Geschaftsleitung in Deutschland</li>
+      <li><strong>Beschrankte Steuerpflicht:</strong> Personen ohne Wohnsitz in Deutschland, die aber Einkunfte aus Deutschland beziehen</li>
+    </ul>
+  </div>
+
+  <div class="card prinzip">
+    <h2>Was wird besteuert?</h2>
+    <p>Das deutsche Steuersystem besteuert verschiedene wirtschaftliche Vorgange:</p>
+    <table class="styled-table">
+      <thead><tr><th>Steuerart</th><th>Was wird besteuert?</th><th>Beispiele</th></tr></thead>
+      <tbody>
+        <tr><td>Ertragsteuern</td><td>Einkommen / Gewinn</td><td>ESt, KSt, GewSt</td></tr>
+        <tr><td>Verbrauchsteuern</td><td>Verbrauch von Gutern</td><td>USt, Energiesteuer, Tabaksteuer</td></tr>
+        <tr><td>Substanzsteuern</td><td>Vermogen / Besitz</td><td>Grundsteuer, Erbschaftsteuer</td></tr>
+        <tr><td>Verkehrsteuern</td><td>Rechts-/Wirtschaftsverkehr</td><td>Grunderwerbsteuer, KfZ-Steuer</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card prinzip">
+    <h2>Wozu werden Steuern verwendet?</h2>
+    <p>Die Steuereinnahmen werden auf verschiedene Ebenen verteilt:</p>
+    <table class="styled-table">
+      <thead><tr><th>Ebene</th><th>Aufgaben</th><th>Anteil ca.</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bund</strong></td><td>Verteidigung, Sozialversicherung, Bundesstrassen, Forschung</td><td>~42%</td></tr>
+        <tr><td><strong>Lander</strong></td><td>Bildung, Polizei, Justiz, Kultur</td><td>~34%</td></tr>
+        <tr><td><strong>Gemeinden</strong></td><td>Kindergarten, lokale Infrastruktur, Feuerwehr</td><td>~22%</td></tr>
+        <tr><td><strong>EU</strong></td><td>EU-Haushalt, Strukturfonds</td><td>~2%</td></tr>
+      </tbody>
+    </table>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">Was sind Gemeinschaftsteuern?</button>
+      <div class="accordion-body">
+        <p><strong>Gemeinschaftsteuern</strong> werden zwischen Bund, Landern und teilweise Gemeinden aufgeteilt. Die wichtigsten sind:</p>
+        <ul>
+          <li><strong>Einkommensteuer:</strong> 42,5% Bund, 42,5% Lander, 15% Gemeinden</li>
+          <li><strong>Korperschaftsteuer:</strong> 50% Bund, 50% Lander</li>
+          <li><strong>Umsatzsteuer:</strong> Verteilung nach festgelegtem Schlussel</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card prinzip">
+    <h2>Prinzipien der Besteuerung</h2>
+    <ul>
+      <li><strong>Leistungsfahigkeitsprinzip:</strong> Wer mehr verdient, zahlt hohere Steuern (progressive Besteuerung)</li>
+      <li><strong>Gleichmassigkeitsprinzip:</strong> Gleiche wirtschaftliche Sachverhalte werden gleich besteuert</li>
+      <li><strong>Gesetzmassigkeitsprinzip:</strong> Steuern durfen nur auf Grundlage eines Gesetzes erhoben werden (Art. 2 AO)</li>
+      <li><strong>Bestimmtheitsprinzip:</strong> Steuergesetze mussen klar und verstandlich formuliert sein</li>
+      <li><strong>Sozialstaatsprinzip:</strong> Das Existenzminimum bleibt steuerfrei (Grundfreibetrag)</li>
+    </ul>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">Was bedeutet progressive Besteuerung?</button>
+      <div class="accordion-body">
+        <p>Bei der <strong>progressiven Besteuerung</strong> steigt der Steuersatz mit zunehmendem Einkommen. In Deutschland gilt fur die Einkommensteuer ein Tarif von 0% (Grundfreibetrag) bis max. 45% (Reichensteuer ab 277.826 EUR). Dadurch tragen Besserverdienende relativ mehr zur Finanzierung des Gemeinwesens bei.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-section">
+    <h3>Wissenstest: Grundlagen</h3>
+    <div class="quiz-q" data-correct="b">
+      <p>1. Was ist ein wesentliches Merkmal von Steuern?</p>
+      <label><input type="radio" name="q-gl1" value="a"> Es gibt immer eine direkte Gegenleistung</label>
+      <label><input type="radio" name="q-gl1" value="b"> Es gibt keine direkte Gegenleistung</label>
+      <label><input type="radio" name="q-gl1" value="c"> Nur Unternehmen mussen Steuern zahlen</label>
+      <div class="quiz-feedback" data-correct="Richtig! Steuern werden ohne direkte Gegenleistung erhoben." data-wrong="Falsch. Steuern sind dadurch gekennzeichnet, dass es keine direkte Gegenleistung gibt."></div>
+    </div>
+    <div class="quiz-q" data-correct="c">
+      <p>2. Welche Ebene erhalt den grossten Anteil der Steuereinnahmen?</p>
+      <label><input type="radio" name="q-gl2" value="a"> Gemeinden</label>
+      <label><input type="radio" name="q-gl2" value="b"> Lander</label>
+      <label><input type="radio" name="q-gl2" value="c"> Bund</label>
+      <div class="quiz-feedback" data-correct="Richtig! Der Bund erhalt mit ca. 42% den grossten Anteil." data-wrong="Falsch. Der Bund erhalt mit ca. 42% den grossten Anteil der Steuereinnahmen."></div>
+    </div>
+    <div class="quiz-q" data-correct="a">
+      <p>3. Was besagt das Leistungsfahigkeitsprinzip?</p>
+      <label><input type="radio" name="q-gl3" value="a"> Wer mehr verdient, soll mehr Steuern zahlen</label>
+      <label><input type="radio" name="q-gl3" value="b"> Alle zahlen den gleichen Betrag</label>
+      <label><input type="radio" name="q-gl3" value="c"> Steuern werden nur auf Vermogen erhoben</label>
+      <div class="quiz-feedback" data-correct="Richtig! Das Leistungsfahigkeitsprinzip besagt, dass sich die Steuerlast nach der wirtschaftlichen Leistungsfahigkeit richten soll." data-wrong="Falsch. Das Leistungsfahigkeitsprinzip besagt, dass Besserverdienende relativ mehr Steuern zahlen sollen."></div>
+    </div>
+    <button class="btn btn-primary" onclick="checkQuiz('page-grundlagen')">Antworten prufen</button>
+    <button class="btn btn-success" onclick="completeModule('grundlagen')" style="margin-left:.5rem">Modul abschliessen</button>
+  </div>
+
+  <div class="page-footer">
+    <button class="btn btn-outline" onclick="navigateTo('home')">&larr; Ubersicht</button>
+    <button class="btn btn-primary" onclick="navigateTo('einkommensteuer')">Einkommensteuer &rarr;</button>
+  </div>
+</div>
+
+<!-- ==================== PAGE: EINKOMMENSTEUER ==================== -->
+<div class="page" id="page-einkommensteuer">
+  <span class="tag est">Einkommensteuer</span>
+  <div class="card est">
+    <h2>Die Einkommensteuer (ESt)</h2>
+    <p>Die Einkommensteuer ist die wichtigste Steuer in Deutschland. Sie besteuert das <strong>Einkommen naturlicher Personen</strong> und macht rund ein Drittel des gesamten Steueraufkommens aus.</p>
+
+    <h3>Rechtsgrundlage</h3>
+    <p>Einkommensteuergesetz (EStG) – bildet zusammen mit den Einkommensteuer-Richtlinien und -Hinweisen die Grundlage.</p>
+
+    <h3>Die 7 Einkunftsarten (§ 2 EStG)</h3>
+    <table class="styled-table">
+      <thead><tr><th>Nr.</th><th>Einkunftsart</th><th>Gewinn/Uberschuss</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Land- und Forstwirtschaft</td><td>Gewinn</td></tr>
+        <tr><td>2</td><td>Gewerbebetrieb</td><td>Gewinn</td></tr>
+        <tr><td>3</td><td>Selbstandige Arbeit</td><td>Gewinn</td></tr>
+        <tr><td>4</td><td>Nichtselbstandige Arbeit</td><td>Uberschuss</td></tr>
+        <tr><td>5</td><td>Kapitalvermogen</td><td>Uberschuss</td></tr>
+        <tr><td>6</td><td>Vermietung und Verpachtung</td><td>Uberschuss</td></tr>
+        <tr><td>7</td><td>Sonstige Einkunfte</td><td>Uberschuss</td></tr>
+      </tbody>
+    </table>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">Was ist der Unterschied zwischen Gewinn- und Uberschusseinkunften?</button>
+      <div class="accordion-body">
+        <p><strong>Gewinneinkünfte (1-3):</strong> Ermittlung durch Betriebsvermogensvergleich (Bilanz) oder Einnahmen-Uberschuss-Rechnung (§ 4 Abs. 3 EStG). Es gibt Betriebsvermogen.</p>
+        <p><strong>Uberschusseinkünfte (4-7):</strong> Ermittlung als Uberschuss der Einnahmen uber die Werbungskosten. Kein Betriebsvermogen.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card est">
+    <h2>Steuertarif 2024/2025</h2>
+    <table class="styled-table">
+      <thead><tr><th>Zone</th><th>Zu versteuerndes Einkommen</th><th>Steuersatz</th></tr></thead>
+      <tbody>
+        <tr><td>Grundfreibetrag</td><td>0 – 11.784 EUR</td><td>0%</td></tr>
+        <tr><td>Progressionszone 1</td><td>11.785 – 17.005 EUR</td><td>14% – ~24%</td></tr>
+        <tr><td>Progressionszone 2</td><td>17.006 – 66.760 EUR</td><td>~24% – 42%</td></tr>
+        <tr><td>Proportionalzone</td><td>66.761 – 277.825 EUR</td><td>42%</td></tr>
+        <tr><td>Reichensteuer</td><td>ab 277.826 EUR</td><td>45%</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.85rem;color:var(--clr-muted)">Hinzu kommt der Solidaritatszuschlag (5,5% der ESt, seit 2021 nur noch bei hoheren Einkommen) sowie ggf. Kirchensteuer (8% oder 9% der ESt).</p>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">Wie funktioniert das Ehegattensplitting?</button>
+      <div class="accordion-body">
+        <p>Beim <strong>Ehegattensplitting</strong> wird das gemeinsame zu versteuernde Einkommen der Ehegatten halbiert, darauf die Steuer berechnet und das Ergebnis verdoppelt. Durch die Progression ergibt sich ein Vorteil, wenn die Einkommen unterschiedlich hoch sind.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card est">
+    <h2>Interaktiver Steuerrechner</h2>
+    <p>Berechne deine ungefähre Einkommensteuer:</p>
+    <div class="calc-wrap">
+      <label for="estIncome">Zu versteuerndes Einkommen (EUR)</label>
+      <input type="number" id="estIncome" placeholder="z.B. 50000" value="50000">
+      <label for="estStatus">Veranlagungsart</label>
+      <select id="estStatus">
+        <option value="single">Einzelveranlagung</option>
+        <option value="split">Zusammenveranlagung (Splitting)</option>
+      </select>
+      <button class="btn btn-primary" style="margin-top:1rem;width:100%" onclick="calcESt()">Berechnen</button>
+      <div class="calc-result" id="estResult" style="display:none">
+        <div>Einkommensteuer: <span class="big" id="estAmount">–</span></div>
+        <div class="calc-detail" id="estDetail"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-section">
+    <h3>Wissenstest: Einkommensteuer</h3>
+    <div class="quiz-q" data-correct="b">
+      <p>1. Wie viele Einkunftsarten gibt es im EStG?</p>
+      <label><input type="radio" name="q-est1" value="a"> 5</label>
+      <label><input type="radio" name="q-est1" value="b"> 7</label>
+      <label><input type="radio" name="q-est1" value="c"> 10</label>
+      <div class="quiz-feedback" data-correct="Richtig! § 2 EStG unterscheidet 7 Einkunftsarten." data-wrong="Falsch. Es gibt genau 7 Einkunftsarten im EStG."></div>
+    </div>
+    <div class="quiz-q" data-correct="c">
+      <p>2. Wie hoch ist der Spitzensteuersatz (ohne Reichensteuer)?</p>
+      <label><input type="radio" name="q-est2" value="a"> 35%</label>
+      <label><input type="radio" name="q-est2" value="b"> 45%</label>
+      <label><input type="radio" name="q-est2" value="c"> 42%</label>
+      <div class="quiz-feedback" data-correct="Richtig! Der regulare Spitzensteuersatz betragt 42%." data-wrong="Falsch. Der Spitzensteuersatz liegt bei 42%. Die 45% gelten erst ab der Reichensteuer."></div>
+    </div>
+    <div class="quiz-q" data-correct="a">
+      <p>3. Welche Einkunftsart sind Gewinneinkünfte?</p>
+      <label><input type="radio" name="q-est3" value="a"> Einkunfte aus Gewerbebetrieb</label>
+      <label><input type="radio" name="q-est3" value="b"> Einkunfte aus Kapitalvermogen</label>
+      <label><input type="radio" name="q-est3" value="c"> Einkunfte aus Vermietung</label>
+      <div class="quiz-feedback" data-correct="Richtig! Einkunfte aus Gewerbebetrieb gehoren zu den Gewinneinkunften (Nr. 1-3)." data-wrong="Falsch. Gewinneinkünfte sind die Einkunftsarten 1-3: Land-/Forstwirtschaft, Gewerbebetrieb und selbstandige Arbeit."></div>
+    </div>
+    <button class="btn btn-primary" onclick="checkQuiz('page-einkommensteuer')">Antworten prufen</button>
+    <button class="btn btn-success" onclick="completeModule('einkommensteuer')" style="margin-left:.5rem">Modul abschliessen</button>
+  </div>
+
+  <div class="page-footer">
+    <button class="btn btn-outline" onclick="navigateTo('grundlagen')">&larr; Grundlagen</button>
+    <button class="btn btn-primary" onclick="navigateTo('umsatzsteuer')">Umsatzsteuer &rarr;</button>
+  </div>
+</div>
+
+<!-- ==================== PAGE: UMSATZSTEUER ==================== -->
+<div class="page" id="page-umsatzsteuer">
+  <span class="tag ust">Umsatzsteuer</span>
+  <div class="card ust">
+    <h2>Die Umsatzsteuer (USt)</h2>
+    <p>Die Umsatzsteuer (umgangssprachlich "Mehrwertsteuer") ist eine <strong>Verbrauchsteuer</strong>, die auf nahezu jeden Umsatz erhoben wird. Sie ist mit uber 280 Mrd. EUR die aufkommensstarkste Steuer Deutschlands.</p>
+
+    <h3>Grundprinzip</h3>
+    <p>Die USt ist als <strong>Allphasen-Netto-Umsatzsteuer mit Vorsteuerabzug</strong> konzipiert. Jeder Unternehmer in der Lieferkette berechnet USt, kann aber die ihm in Rechnung gestellte Vorsteuer abziehen. Wirtschaftlich belastet wird nur der <strong>Endverbraucher</strong>.</p>
+
+    <h3>Steuersatze</h3>
+    <table class="styled-table">
+      <thead><tr><th>Satz</th><th>Hohe</th><th>Anwendung</th></tr></thead>
+      <tbody>
+        <tr><td>Regelsteuersatz</td><td><strong>19%</strong></td><td>Die meisten Waren und Dienstleistungen</td></tr>
+        <tr><td>Ermassigter Satz</td><td><strong>7%</strong></td><td>Lebensmittel, Bucher, OPNV, kulturelle Leistungen</td></tr>
+        <tr><td>Steuerbefreiung</td><td><strong>0%</strong></td><td>Medizinische Leistungen, Bildung, Finanzdienstleistungen</td></tr>
+      </tbody>
+    </table>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">Was ist der Vorsteuerabzug?</button>
+      <div class="accordion-body">
+        <p>Unternehmer konnen die USt, die ihnen andere Unternehmer in Rechnung stellen (<strong>Vorsteuer</strong>), von ihrer eigenen USt-Schuld abziehen (§ 15 UStG). Dadurch wird nur der Mehrwert besteuert, nicht der gesamte Umsatz auf jeder Handelsstufe.</p>
+        <p><strong>Beispiel:</strong> Ein Handler kauft Ware fur 100 EUR + 19 EUR USt und verkauft sie fur 150 EUR + 28,50 EUR USt. Er zahlt ans Finanzamt: 28,50 - 19,00 = <strong>9,50 EUR</strong>.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">Was ist die Kleinunternehmerregelung?</button>
+      <div class="accordion-body">
+        <p>Nach <strong>§ 19 UStG</strong> konnen Unternehmer mit geringem Umsatz (Vorjahr max. 22.000 EUR, laufendes Jahr voraussichtlich max. 50.000 EUR) von der USt befreit werden. Sie mussen keine USt ausweisen, konnen aber auch keinen Vorsteuerabzug geltend machen.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card ust">
+    <h2>USt-Rechner: Netto / Brutto</h2>
+    <div class="calc-wrap">
+      <label for="ustDirection">Berechnung</label>
+      <select id="ustDirection">
+        <option value="netto2brutto">Netto &rarr; Brutto</option>
+        <option value="brutto2netto">Brutto &rarr; Netto</option>
+      </select>
+      <label for="ustAmount">Betrag (EUR)</label>
+      <input type="number" id="ustAmount" placeholder="z.B. 1000" value="1000">
+      <label for="ustRate">Steuersatz</label>
+      <select id="ustRate">
+        <option value="19">19% (Regelsteuersatz)</option>
+        <option value="7">7% (Ermassigt)</option>
+      </select>
+      <button class="btn btn-primary" style="margin-top:1rem;width:100%" onclick="calcUSt()">Berechnen</button>
+      <div class="calc-result" id="ustResult" style="display:none">
+        <div id="ustResultText"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-section">
+    <h3>Wissenstest: Umsatzsteuer</h3>
+    <div class="quiz-q" data-correct="b">
+      <p>1. Wer tragt die USt wirtschaftlich?</p>
+      <label><input type="radio" name="q-ust1" value="a"> Der Unternehmer</label>
+      <label><input type="radio" name="q-ust1" value="b"> Der Endverbraucher</label>
+      <label><input type="radio" name="q-ust1" value="c"> Der Staat</label>
+      <div class="quiz-feedback" data-correct="Richtig! Durch den Vorsteuerabzug tragt wirtschaftlich nur der Endverbraucher die USt." data-wrong="Falsch. Wirtschaftlich belastet wird der Endverbraucher, da nur er keinen Vorsteuerabzug hat."></div>
+    </div>
+    <div class="quiz-q" data-correct="a">
+      <p>2. Wie hoch ist der ermässigte USt-Satz?</p>
+      <label><input type="radio" name="q-ust2" value="a"> 7%</label>
+      <label><input type="radio" name="q-ust2" value="b"> 9%</label>
+      <label><input type="radio" name="q-ust2" value="c"> 5%</label>
+      <div class="quiz-feedback" data-correct="Richtig! Der ermässigte Satz betragt 7%." data-wrong="Falsch. Der ermässigte Umsatzsteuersatz in Deutschland betragt 7%."></div>
+    </div>
+    <div class="quiz-q" data-correct="c">
+      <p>3. Was ist der Vorsteuerabzug?</p>
+      <label><input type="radio" name="q-ust3" value="a"> Ein Freibetrag bei der Einkommensteuer</label>
+      <label><input type="radio" name="q-ust3" value="b"> Eine Steuerermassigung fur Kleinunternehmer</label>
+      <label><input type="radio" name="q-ust3" value="c"> Das Recht, gezahlte USt von der eigenen USt-Schuld abzuziehen</label>
+      <div class="quiz-feedback" data-correct="Richtig! Unternehmer konnen die ihnen berechnete Vorsteuer von ihrer USt-Schuld abziehen." data-wrong="Falsch. Der Vorsteuerabzug ermoglicht es Unternehmern, die gezahlte USt von ihrer eigenen USt-Schuld abzuziehen."></div>
+    </div>
+    <button class="btn btn-primary" onclick="checkQuiz('page-umsatzsteuer')">Antworten prufen</button>
+    <button class="btn btn-success" onclick="completeModule('umsatzsteuer')" style="margin-left:.5rem">Modul abschliessen</button>
+  </div>
+
+  <div class="page-footer">
+    <button class="btn btn-outline" onclick="navigateTo('einkommensteuer')">&larr; Einkommensteuer</button>
+    <button class="btn btn-primary" onclick="navigateTo('koerperschaftsteuer')">Korperschaftsteuer &rarr;</button>
+  </div>
+</div>
+
+<!-- ==================== PAGE: KOERPERSCHAFTSTEUER ==================== -->
+<div class="page" id="page-koerperschaftsteuer">
+  <span class="tag kst">Korperschaftsteuer</span>
+  <div class="card kst">
+    <h2>Die Korperschaftsteuer (KSt)</h2>
+    <p>Die Korperschaftsteuer ist die <strong>Einkommensteuer der juristischen Personen</strong>. Sie besteuert den Gewinn von Kapitalgesellschaften (GmbH, AG, etc.), Genossenschaften, Vereinen und anderen Korperschaften.</p>
+
+    <h3>Steuersatz</h3>
+    <p>Der KSt-Satz betragt einheitlich <strong>15%</strong> (§ 23 KStG). Hinzu kommt der Solidaritatszuschlag von 5,5% auf die KSt, sodass sich eine effektive Belastung von <strong>15,825%</strong> ergibt.</p>
+
+    <h3>Zusammenspiel mit GewSt</h3>
+    <p>Kapitalgesellschaften zahlen zusatzlich Gewerbesteuer. Die <strong>Gesamtsteuerbelastung</strong> auf Unternehmensebene liegt damit je nach Gemeinde bei ca. <strong>30-33%</strong>.</p>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">Was ist das Trennungsprinzip?</button>
+      <div class="accordion-body">
+        <p>Bei Kapitalgesellschaften gilt das <strong>Trennungsprinzip</strong>: Die Gesellschaft und ihre Gesellschafter werden steuerlich getrennt behandelt. Der Gewinn wird auf Unternehmensebene mit KSt + GewSt besteuert. Wird er ausgeschuttet, zahlt der Gesellschafter darauf nochmals Steuer (Abgeltungsteuer 25% oder Teileinkunfteverfahren 60%).</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">Was sind verdeckte Gewinnausschüttungen (vGA)?</button>
+      <div class="accordion-body">
+        <p>Eine <strong>verdeckte Gewinnausschüttung</strong> liegt vor, wenn eine Kapitalgesellschaft ihrem Gesellschafter einen Vermogensvorteil zuwendet, den sie einem fremden Dritten nicht gewahren wurde (z.B. uberhoehtes Geschaftsfuhrergehalt). Die vGA wird dem Gewinn der Gesellschaft wieder hinzugerechnet und beim Gesellschafter als Einnahme aus Kapitalvermogen besteuert.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card kst">
+    <h2>KSt-Rechner</h2>
+    <div class="calc-wrap">
+      <label for="kstProfit">Zu versteuerndes Einkommen der Gesellschaft (EUR)</label>
+      <input type="number" id="kstProfit" placeholder="z.B. 200000" value="200000">
+      <button class="btn btn-primary" style="margin-top:1rem;width:100%" onclick="calcKSt()">Berechnen</button>
+      <div class="calc-result" id="kstResult" style="display:none">
+        <div id="kstResultText"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-section">
+    <h3>Wissenstest: Korperschaftsteuer</h3>
+    <div class="quiz-q" data-correct="b">
+      <p>1. Wie hoch ist der KSt-Satz?</p>
+      <label><input type="radio" name="q-kst1" value="a"> 25%</label>
+      <label><input type="radio" name="q-kst1" value="b"> 15%</label>
+      <label><input type="radio" name="q-kst1" value="c"> 19%</label>
+      <div class="quiz-feedback" data-correct="Richtig! Der KSt-Satz betragt einheitlich 15%." data-wrong="Falsch. Der Korperschaftsteuersatz betragt 15%."></div>
+    </div>
+    <div class="quiz-q" data-correct="c">
+      <p>2. Wer ist korperschaftsteuerpflichtig?</p>
+      <label><input type="radio" name="q-kst2" value="a"> Einzelunternehmer</label>
+      <label><input type="radio" name="q-kst2" value="b"> Personengesellschaften (OHG, KG)</label>
+      <label><input type="radio" name="q-kst2" value="c"> Kapitalgesellschaften (GmbH, AG)</label>
+      <div class="quiz-feedback" data-correct="Richtig! Kapitalgesellschaften unterliegen der Korperschaftsteuer." data-wrong="Falsch. Die KSt betrifft juristische Personen wie Kapitalgesellschaften (GmbH, AG), nicht naturliche Personen oder Personengesellschaften."></div>
+    </div>
+    <div class="quiz-q" data-correct="a">
+      <p>3. Was besagt das Trennungsprinzip?</p>
+      <label><input type="radio" name="q-kst3" value="a"> Gesellschaft und Gesellschafter werden getrennt besteuert</label>
+      <label><input type="radio" name="q-kst3" value="b"> Privat- und Betriebsvermogen werden getrennt</label>
+      <label><input type="radio" name="q-kst3" value="c"> Bund und Lander erheben getrennte Steuern</label>
+      <div class="quiz-feedback" data-correct="Richtig! Das Trennungsprinzip bedeutet, dass die Gesellschaft und ihre Gesellschafter als eigenstandige Steuersubjekte behandelt werden." data-wrong="Falsch. Das Trennungsprinzip besagt, dass die Kapitalgesellschaft und ihre Gesellschafter steuerlich getrennt betrachtet werden."></div>
+    </div>
+    <button class="btn btn-primary" onclick="checkQuiz('page-koerperschaftsteuer')">Antworten prufen</button>
+    <button class="btn btn-success" onclick="completeModule('koerperschaftsteuer')" style="margin-left:.5rem">Modul abschliessen</button>
+  </div>
+
+  <div class="page-footer">
+    <button class="btn btn-outline" onclick="navigateTo('umsatzsteuer')">&larr; Umsatzsteuer</button>
+    <button class="btn btn-primary" onclick="navigateTo('gewerbesteuer')">Gewerbesteuer &rarr;</button>
+  </div>
+</div>
+
+<!-- ==================== PAGE: GEWERBESTEUER ==================== -->
+<div class="page" id="page-gewerbesteuer">
+  <span class="tag gewst">Gewerbesteuer</span>
+  <div class="card gewst">
+    <h2>Die Gewerbesteuer (GewSt)</h2>
+    <p>Die Gewerbesteuer ist eine <strong>Realsteuer</strong>, die von den Gemeinden erhoben wird. Sie besteuert den Gewerbeertrag von Gewerbebetrieben und ist die wichtigste Einnahmequelle der Gemeinden.</p>
+
+    <h3>Berechnung der Gewerbesteuer</h3>
+    <ol>
+      <li>Gewinn aus Gewerbebetrieb (§ 7 GewStG)</li>
+      <li>+ Hinzurechnungen (§ 8 GewStG, z.B. 25% der Finanzierungsanteile uber 200.000 EUR Freibetrag)</li>
+      <li>- Kurzungen (§ 9 GewStG, z.B. 1,2% des Einheitswerts des Grundbesitzes)</li>
+      <li>= Gewerbeertrag (abgerundet auf volle 100 EUR)</li>
+      <li>- Freibetrag: 24.500 EUR (nur fur Einzelunternehmer und Personengesellschaften)</li>
+      <li>&times; Steuermesszahl: 3,5%</li>
+      <li>&times; Hebesatz der Gemeinde (mind. 200%, typisch 300-500%)</li>
+    </ol>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">Was ist der Hebesatz?</button>
+      <div class="accordion-body">
+        <p>Der <strong>Hebesatz</strong> wird von jeder Gemeinde individuell festgelegt (mind. 200%). Er wird auf den Steuermessbetrag angewendet. Beispiele: München 490%, Hamburg 470%, Berlin 410%, Frankfurt 460%. Landliche Gemeinden haben oft niedrigere Hebesatze (200-350%).</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">Wie funktioniert die GewSt-Anrechnung bei Einzelunternehmen?</button>
+      <div class="accordion-body">
+        <p>Einzelunternehmer und Personengesellschafter konnen die Gewerbesteuer teilweise auf ihre Einkommensteuer anrechnen (§ 35 EStG). Die Anrechnung betragt das <strong>4-fache des Gewerbesteuer-Messbetrags</strong>. Bei einem Hebesatz bis 400% wird die GewSt somit faktisch vollstandig durch die ESt-Ermässigung kompensiert.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card gewst">
+    <h2>GewSt-Rechner</h2>
+    <div class="calc-wrap">
+      <label for="gewstProfit">Gewerbeertrag (EUR)</label>
+      <input type="number" id="gewstProfit" placeholder="z.B. 100000" value="100000">
+      <label for="gewstType">Rechtsform</label>
+      <select id="gewstType">
+        <option value="person">Einzelunternehmen / Personengesellschaft</option>
+        <option value="kapital">Kapitalgesellschaft (GmbH, AG)</option>
+      </select>
+      <label for="gewstHebe">Hebesatz der Gemeinde (%)</label>
+      <input type="number" id="gewstHebe" placeholder="z.B. 400" value="400">
+      <button class="btn btn-primary" style="margin-top:1rem;width:100%" onclick="calcGewSt()">Berechnen</button>
+      <div class="calc-result" id="gewstResult" style="display:none">
+        <div id="gewstResultText"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-section">
+    <h3>Wissenstest: Gewerbesteuer</h3>
+    <div class="quiz-q" data-correct="b">
+      <p>1. Wer erhebt die Gewerbesteuer?</p>
+      <label><input type="radio" name="q-gew1" value="a"> Der Bund</label>
+      <label><input type="radio" name="q-gew1" value="b"> Die Gemeinden</label>
+      <label><input type="radio" name="q-gew1" value="c"> Die Lander</label>
+      <div class="quiz-feedback" data-correct="Richtig! Die Gewerbesteuer ist eine Gemeindesteuer." data-wrong="Falsch. Die Gewerbesteuer wird von den Gemeinden erhoben."></div>
+    </div>
+    <div class="quiz-q" data-correct="a">
+      <p>2. Wie hoch ist der Freibetrag fur Einzelunternehmer?</p>
+      <label><input type="radio" name="q-gew2" value="a"> 24.500 EUR</label>
+      <label><input type="radio" name="q-gew2" value="b"> 11.784 EUR</label>
+      <label><input type="radio" name="q-gew2" value="c"> 50.000 EUR</label>
+      <div class="quiz-feedback" data-correct="Richtig! Der Freibetrag betragt 24.500 EUR fur Einzelunternehmer und Personengesellschaften." data-wrong="Falsch. Der Gewerbesteuer-Freibetrag fur Einzelunternehmer und Personengesellschaften betragt 24.500 EUR."></div>
+    </div>
+    <div class="quiz-q" data-correct="c">
+      <p>3. Wie hoch ist die Steuermesszahl?</p>
+      <label><input type="radio" name="q-gew3" value="a"> 5%</label>
+      <label><input type="radio" name="q-gew3" value="b"> 15%</label>
+      <label><input type="radio" name="q-gew3" value="c"> 3,5%</label>
+      <div class="quiz-feedback" data-correct="Richtig! Die Steuermesszahl betragt 3,5%." data-wrong="Falsch. Die Steuermesszahl fur die Gewerbesteuer betragt einheitlich 3,5%."></div>
+    </div>
+    <button class="btn btn-primary" onclick="checkQuiz('page-gewerbesteuer')">Antworten prufen</button>
+    <button class="btn btn-success" onclick="completeModule('gewerbesteuer')" style="margin-left:.5rem">Modul abschliessen</button>
+  </div>
+
+  <div class="page-footer">
+    <button class="btn btn-outline" onclick="navigateTo('koerperschaftsteuer')">&larr; Korperschaftsteuer</button>
+    <button class="btn btn-primary" onclick="navigateTo('weitere')">Weitere Steuern &rarr;</button>
+  </div>
+</div>
+
+<!-- ==================== PAGE: WEITERE STEUERN ==================== -->
+<div class="page" id="page-weitere">
+  <span class="tag grund">Weitere Steuern</span>
+  <div class="card grund">
+    <h2>Grundsteuer</h2>
+    <p>Die <strong>Grundsteuer</strong> wird auf inlandischen Grundbesitz erhoben und ist eine wichtige Einnahmequelle der Gemeinden.</p>
+    <ul>
+      <li><strong>Grundsteuer A:</strong> Land- und forstwirtschaftliches Vermogen</li>
+      <li><strong>Grundsteuer B:</strong> Bebaute und unbebaute Grundstucke</li>
+    </ul>
+    <p>Seit der <strong>Reform 2025</strong> wird die Grundsteuer auf Basis neuer Bewertungsmodelle berechnet. Das Bundesmodell berucksichtigt Grundstucksflache, Bodenrichtwert, Immobilienart und Alter des Gebaudes.</p>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">Wie wird die neue Grundsteuer berechnet?</button>
+      <div class="accordion-body">
+        <p><strong>Bundesmodell:</strong> Grundsteuerwert (neues Bewertungsverfahren) &times; Steuermesszahl (0,031% bis 0,034%) &times; Hebesatz der Gemeinde.</p>
+        <p>Einige Bundeslander (z.B. Bayern, Baden-Wurttemberg, Hamburg) wenden abweichende Landermodelle an.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card grund">
+    <h2>Erbschaft- und Schenkungsteuer</h2>
+    <p>Die <strong>Erbschaft- und Schenkungsteuer</strong> (ErbStG) besteuert den Erwerb von Vermogen durch Erbschaft oder Schenkung.</p>
+    <table class="styled-table">
+      <thead><tr><th>Steuerklasse</th><th>Personenkreis</th><th>Freibetrag</th></tr></thead>
+      <tbody>
+        <tr><td>I</td><td>Ehegatten/Lebenspartner</td><td>500.000 EUR</td></tr>
+        <tr><td>I</td><td>Kinder</td><td>400.000 EUR</td></tr>
+        <tr><td>I</td><td>Enkel</td><td>200.000 EUR</td></tr>
+        <tr><td>II</td><td>Geschwister, Nichten/Neffen</td><td>20.000 EUR</td></tr>
+        <tr><td>III</td><td>Alle ubrigen Personen</td><td>20.000 EUR</td></tr>
+      </tbody>
+    </table>
+    <p>Die Steuersatze liegen je nach Steuerklasse und Wert zwischen <strong>7% und 50%</strong>.</p>
+  </div>
+
+  <div class="card grund">
+    <h2>Grunderwerbsteuer</h2>
+    <p>Beim Erwerb von Grundstucken oder Immobilien fallt die <strong>Grunderwerbsteuer</strong> an. Der Steuersatz wird von den Bundeslandern festgelegt:</p>
+    <table class="styled-table">
+      <thead><tr><th>Bundesland (Beispiele)</th><th>Steuersatz</th></tr></thead>
+      <tbody>
+        <tr><td>Bayern, Sachsen</td><td>3,5%</td></tr>
+        <tr><td>Baden-Wurttemberg, Niedersachsen</td><td>5,0%</td></tr>
+        <tr><td>Berlin, Hessen</td><td>6,0%</td></tr>
+        <tr><td>Brandenburg, NRW, Schleswig-Holstein</td><td>6,5%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card grund">
+    <h2>Weitere wichtige Steuern</h2>
+    <ul>
+      <li><strong>Abgeltungsteuer:</strong> 25% pauschale Steuer auf Kapitalertrage (+ SolZ + ggf. KiSt)</li>
+      <li><strong>Energiesteuer:</strong> Verbrauchsteuer auf Energieerzeugnisse (Benzin, Diesel, Heizol)</li>
+      <li><strong>Tabaksteuer:</strong> Verbrauchsteuer auf Tabakwaren</li>
+      <li><strong>Versicherungsteuer:</strong> 19% auf Versicherungsentgelte (Ausnahmen bei Lebens-, Kranken-, Ruckversicherung)</li>
+      <li><strong>Kraftfahrzeugsteuer:</strong> Bemessungsgrundlage nach Hubraum und CO2-Ausstoss</li>
+      <li><strong>Solidaritatszuschlag:</strong> 5,5% der ESt/KSt (seit 2021 nur noch fur hohere Einkommen)</li>
+    </ul>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-section">
+    <h3>Wissenstest: Weitere Steuern</h3>
+    <div class="quiz-q" data-correct="c">
+      <p>1. Wie hoch ist der Freibetrag bei der Erbschaftsteuer fur Kinder?</p>
+      <label><input type="radio" name="q-weit1" value="a"> 200.000 EUR</label>
+      <label><input type="radio" name="q-weit1" value="b"> 500.000 EUR</label>
+      <label><input type="radio" name="q-weit1" value="c"> 400.000 EUR</label>
+      <div class="quiz-feedback" data-correct="Richtig! Kinder haben einen Freibetrag von 400.000 EUR." data-wrong="Falsch. Der Freibetrag fur Kinder betragt 400.000 EUR (Ehegatten: 500.000 EUR)."></div>
+    </div>
+    <div class="quiz-q" data-correct="a">
+      <p>2. Wie hoch ist die Abgeltungsteuer auf Kapitalertrage?</p>
+      <label><input type="radio" name="q-weit2" value="a"> 25%</label>
+      <label><input type="radio" name="q-weit2" value="b"> 19%</label>
+      <label><input type="radio" name="q-weit2" value="c"> 15%</label>
+      <div class="quiz-feedback" data-correct="Richtig! Die Abgeltungsteuer betragt pauschal 25%." data-wrong="Falsch. Die Abgeltungsteuer auf Kapitalertrage betragt 25% (+ SolZ + ggf. KiSt)."></div>
+    </div>
+    <div class="quiz-q" data-correct="b">
+      <p>3. Welches Bundesland hat den niedrigsten Grunderwerbsteuersatz?</p>
+      <label><input type="radio" name="q-weit3" value="a"> Berlin (6,0%)</label>
+      <label><input type="radio" name="q-weit3" value="b"> Bayern (3,5%)</label>
+      <label><input type="radio" name="q-weit3" value="c"> NRW (6,5%)</label>
+      <div class="quiz-feedback" data-correct="Richtig! Bayern hat mit 3,5% den niedrigsten Grunderwerbsteuersatz." data-wrong="Falsch. Bayern und Sachsen haben mit 3,5% die niedrigsten Grunderwerbsteuersatze."></div>
+    </div>
+    <button class="btn btn-primary" onclick="checkQuiz('page-weitere')">Antworten prufen</button>
+    <button class="btn btn-success" onclick="completeModule('weitere')" style="margin-left:.5rem">Modul abschliessen</button>
+  </div>
+
+  <div class="page-footer">
+    <button class="btn btn-outline" onclick="navigateTo('gewerbesteuer')">&larr; Gewerbesteuer</button>
+    <button class="btn btn-primary" onclick="navigateTo('steuerpolitik')">Steuerpolitik &rarr;</button>
+  </div>
+</div>
+
+<!-- ==================== PAGE: STEUERPOLITIK ==================== -->
+<div class="page" id="page-steuerpolitik">
+  <span class="tag prinzip">Steuerpolitik</span>
+  <div class="card prinzip">
+    <h2>Steuerpolitik in Deutschland</h2>
+    <p>Steuerpolitik umfasst alle staatlichen Massnahmen zur Gestaltung des Steuersystems. Sie verfolgt neben der <strong>Fiskalfunktion</strong> (Einnahmenerzielung) auch wirtschafts- und sozialpolitische Ziele.</p>
+
+    <h3>Funktionen der Steuerpolitik</h3>
+    <ul>
+      <li><strong>Fiskalfunktion:</strong> Finanzierung staatlicher Ausgaben</li>
+      <li><strong>Umverteilungsfunktion:</strong> Verringerung von Einkommens- und Vermogensunterschieden (progressive Steuern, Transfers)</li>
+      <li><strong>Lenkungsfunktion:</strong> Verhaltenssteuerung (z.B. hohe Tabaksteuer zur Reduktion des Konsums, Forderung von E-Autos)</li>
+      <li><strong>Stabilisierungsfunktion:</strong> Konjunkturpolitische Steuerung (Steuersenkungen in Krisenzeiten)</li>
+    </ul>
+  </div>
+
+  <div class="card prinzip">
+    <h2>Das Steueraufkommen Deutschlands</h2>
+    <p>Die Gesamtsteuereinnahmen Deutschlands betragen rund <strong>900 Mrd. EUR</strong> jahrlich (2024). Die wichtigsten Steuerarten nach Aufkommen:</p>
+    <table class="styled-table">
+      <thead><tr><th>Steuerart</th><th>Aufkommen ca.</th><th>Anteil ca.</th></tr></thead>
+      <tbody>
+        <tr><td>Umsatzsteuer</td><td>~290 Mrd.</td><td>~32%</td></tr>
+        <tr><td>Lohn-/Einkommensteuer</td><td>~260 Mrd.</td><td>~29%</td></tr>
+        <tr><td>Energiesteuer</td><td>~37 Mrd.</td><td>~4%</td></tr>
+        <tr><td>Gewerbesteuer</td><td>~70 Mrd.</td><td>~8%</td></tr>
+        <tr><td>Korperschaftsteuer</td><td>~40 Mrd.</td><td>~4%</td></tr>
+        <tr><td>Tabaksteuer</td><td>~15 Mrd.</td><td>~2%</td></tr>
+        <tr><td>Sonstige</td><td>~188 Mrd.</td><td>~21%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card prinzip">
+    <h2>Aktuelle Diskussionen</h2>
+    <ul>
+      <li><strong>Steuerliche Entlastung des Mittelstands:</strong> Anhebung des Grundfreibetrags, Abmilderung der kalten Progression</li>
+      <li><strong>Unternehmensbesteuerung:</strong> Diskussion uber Senkung der Gesamtsteuerbelastung zur Starkung des Standorts Deutschland</li>
+      <li><strong>Vermogensteuer:</strong> Debatte uber Wiedererhebung (seit 1997 ausgesetzt)</li>
+      <li><strong>Klimapolitik und Steuern:</strong> CO2-Bepreisung, Forderung erneuerbarer Energien</li>
+      <li><strong>Digitalisierung:</strong> Besteuerung der digitalen Wirtschaft, internationale Mindeststeuer (Pillar 2: 15%)</li>
+    </ul>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">Was ist die globale Mindeststeuer (Pillar 2)?</button>
+      <div class="accordion-body">
+        <p>Im Rahmen des <strong>OECD/G20 Inclusive Framework</strong> haben sich uber 130 Staaten auf eine globale Mindeststeuer von <strong>15%</strong> fur grosse multinationale Konzerne (Umsatz > 750 Mio. EUR) geeinigt. Durch die <strong>GloBE-Regeln</strong> (Global Anti-Base Erosion) wird sichergestellt, dass Gewinne unabhangig vom Standort mindestens mit 15% besteuert werden. Die EU hat dies mit der Mindestbesteuerungsrichtlinie umgesetzt.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-section">
+    <h3>Wissenstest: Steuerpolitik</h3>
+    <div class="quiz-q" data-correct="a">
+      <p>1. Welche Steuer hat das hochste Aufkommen in Deutschland?</p>
+      <label><input type="radio" name="q-pol1" value="a"> Umsatzsteuer</label>
+      <label><input type="radio" name="q-pol1" value="b"> Einkommensteuer</label>
+      <label><input type="radio" name="q-pol1" value="c"> Gewerbesteuer</label>
+      <div class="quiz-feedback" data-correct="Richtig! Die Umsatzsteuer ist mit ca. 290 Mrd. EUR die aufkommensstarkste Steuer." data-wrong="Falsch. Die Umsatzsteuer hat mit ca. 290 Mrd. EUR das hochste Aufkommen."></div>
+    </div>
+    <div class="quiz-q" data-correct="c">
+      <p>2. Was ist ein Beispiel fur die Lenkungsfunktion von Steuern?</p>
+      <label><input type="radio" name="q-pol2" value="a"> Progressive Einkommensteuer</label>
+      <label><input type="radio" name="q-pol2" value="b"> Korperschaftsteuer</label>
+      <label><input type="radio" name="q-pol2" value="c"> Hohe Tabaksteuer zur Konsumreduktion</label>
+      <div class="quiz-feedback" data-correct="Richtig! Die Tabaksteuer soll das Konsumverhalten lenken – ein klassisches Beispiel fur die Lenkungsfunktion." data-wrong="Falsch. Die Lenkungsfunktion zielt darauf ab, Verhalten zu steuern, z.B. hohe Tabaksteuer zur Konsumreduktion."></div>
+    </div>
+    <div class="quiz-q" data-correct="b">
+      <p>3. Wie hoch ist die globale Mindeststeuer (Pillar 2)?</p>
+      <label><input type="radio" name="q-pol3" value="a"> 10%</label>
+      <label><input type="radio" name="q-pol3" value="b"> 15%</label>
+      <label><input type="radio" name="q-pol3" value="c"> 20%</label>
+      <div class="quiz-feedback" data-correct="Richtig! Die globale Mindeststeuer betragt 15%." data-wrong="Falsch. Die globale Mindeststeuer im Rahmen von Pillar 2 betragt 15%."></div>
+    </div>
+    <button class="btn btn-primary" onclick="checkQuiz('page-steuerpolitik')">Antworten prufen</button>
+    <button class="btn btn-success" onclick="completeModule('steuerpolitik')" style="margin-left:.5rem">Modul abschliessen</button>
+  </div>
+
+  <div class="page-footer">
+    <button class="btn btn-outline" onclick="navigateTo('weitere')">&larr; Weitere Steuern</button>
+    <button class="btn btn-primary" onclick="navigateTo('home')">Zur Ubersicht</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ============ MODULE DEFINITIONS ============
+const modules = [
+  { id: 'grundlagen',         label: 'Grundlagen',          desc: 'Was sind Steuern? Wer zahlt? Wofur?', color: 'prinzip', icon: '1' },
+  { id: 'einkommensteuer',    label: 'Einkommensteuer',     desc: 'Tarif, Einkunftsarten, Berechnung', color: 'est', icon: '2' },
+  { id: 'umsatzsteuer',       label: 'Umsatzsteuer',        desc: 'Vorsteuerabzug, Steuersatze, Rechner', color: 'ust', icon: '3' },
+  { id: 'koerperschaftsteuer',label: 'Korperschaftsteuer',  desc: 'Besteuerung juristischer Personen', color: 'kst', icon: '4' },
+  { id: 'gewerbesteuer',      label: 'Gewerbesteuer',       desc: 'Hebesatz, Messbetrag, Anrechnung', color: 'gewst', icon: '5' },
+  { id: 'weitere',            label: 'Weitere Steuern',     desc: 'Grundsteuer, Erbschaftsteuer u.v.m.', color: 'grund', icon: '6' },
+  { id: 'steuerpolitik',      label: 'Steuerpolitik',       desc: 'Funktionen, Aufkommen, aktuelle Debatten', color: 'prinzip', icon: '7' }
+];
+
+// ============ STATE ============
+const STORAGE_KEY = 'steuerwissen_progress';
+let completed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+let currentPage = 'home';
+
+// ============ NAVIGATION ============
+function buildNav() {
+  const navHTML = [{id:'home',label:'Start'},...modules].map(m =>
+    `<button data-page="${m.id}" onclick="navigateTo('${m.id}')">${m.label}</button>`
+  ).join('');
+  document.getElementById('navLinks').innerHTML = navHTML;
+  document.getElementById('sidebarLinks').innerHTML = [{id:'home',label:'Start'},...modules].map(m =>
+    `<button data-page="${m.id}" onclick="navigateTo('${m.id}');closeSidebarFn()">${m.label}</button>`
+  ).join('');
+}
+
+function navigateTo(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + pageId);
+  if (el) { el.classList.add('active'); currentPage = pageId; }
+  document.querySelectorAll('.nav-links button, .sidebar button').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === pageId);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============ MODULE GRID ============
+function buildModuleGrid() {
+  const grid = document.getElementById('moduleGrid');
+  grid.innerHTML = modules.map(m => {
+    const done = completed.includes(m.id);
+    return `<div class="module-tile" style="border-left-color:var(--clr-${m.color})" onclick="navigateTo('${m.id}')">
+      <div class="status-badge ${done?'done':''}">${done?'&#10003;':''}</div>
+      <span class="tag ${m.color}">${m.icon}</span>
+      <h3>${m.label}</h3>
+      <p>${m.desc}</p>
+    </div>`;
+  }).join('');
+}
+
+// ============ PROGRESS ============
+function updateProgress() {
+  const total = modules.length;
+  const done = completed.length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progressLabel').textContent = pct + '%';
+  document.getElementById('progressCount').textContent = done + ' von ' + total;
+  const circle = document.getElementById('progressCircle');
+  const circumference = 2 * Math.PI * 25;
+  circle.style.strokeDashoffset = circumference - (circumference * pct / 100);
+  document.getElementById('globalProgress').style.width = pct + '%';
+  buildModuleGrid();
+}
+
+function completeModule(id) {
+  if (!completed.includes(id)) {
+    completed.push(id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
+  }
+  updateProgress();
+  // Visual feedback
+  const btn = event.target;
+  btn.textContent = 'Abgeschlossen!';
+  btn.disabled = true;
+  setTimeout(() => { btn.textContent = 'Modul abgeschlossen'; btn.disabled = false; }, 1500);
+}
+
+function resetProgress() {
+  if (confirm('Lernfortschritt wirklich zurucksetzen?')) {
+    completed = [];
+    localStorage.removeItem(STORAGE_KEY);
+    updateProgress();
+  }
+}
+
+// ============ ACCORDION ============
+function toggleAccordion(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  btn.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+// ============ QUIZ ============
+function checkQuiz(pageId) {
+  const page = document.getElementById(pageId);
+  page.querySelectorAll('.quiz-q').forEach(q => {
+    const correct = q.dataset.correct;
+    const selected = q.querySelector('input:checked');
+    const feedback = q.querySelector('.quiz-feedback');
+    // Reset
+    q.querySelectorAll('label').forEach(l => { l.classList.remove('correct','wrong'); });
+    if (!selected) return;
+    const isCorrect = selected.value === correct;
+    selected.parentElement.classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) {
+      // Highlight correct
+      q.querySelector(`input[value="${correct}"]`).parentElement.classList.add('correct');
+    }
+    feedback.textContent = isCorrect ? feedback.dataset.correct : feedback.dataset.wrong;
+    feedback.className = 'quiz-feedback show ' + (isCorrect ? 'correct' : 'wrong');
+  });
+}
+
+// ============ CALCULATORS ============
+function calcEStTarif(zvE) {
+  // Simplified 2024/2025 tariff
+  if (zvE <= 11784) return 0;
+  if (zvE <= 17005) {
+    const y = (zvE - 11784) / 10000;
+    return Math.floor((922.98 * y + 1400) * y);
+  }
+  if (zvE <= 66760) {
+    const z = (zvE - 17005) / 10000;
+    return Math.floor((181.19 * z + 2397) * z + 1025.38);
+  }
+  if (zvE <= 277825) {
+    return Math.floor(0.42 * zvE - 10602.13);
+  }
+  return Math.floor(0.45 * zvE - 18936.88);
+}
+
+function calcESt() {
+  const income = parseFloat(document.getElementById('estIncome').value) || 0;
+  const status = document.getElementById('estStatus').value;
+  let tax;
+  if (status === 'split') {
+    tax = 2 * calcEStTarif(Math.floor(income / 2));
+  } else {
+    tax = calcEStTarif(income);
+  }
+  const rate = income > 0 ? ((tax / income) * 100).toFixed(2) : 0;
+  const soli = tax > 18130 ? Math.round(tax * 0.055) : 0; // simplified
+  document.getElementById('estResult').style.display = 'block';
+  document.getElementById('estAmount').textContent = tax.toLocaleString('de-DE') + ' EUR';
+  document.getElementById('estDetail').innerHTML =
+    `Durchschnittssteuersatz: ${rate}%<br>` +
+    `Solidaritatszuschlag (ca.): ${soli.toLocaleString('de-DE')} EUR<br>` +
+    `Gesamt (ESt + SolZ): ${(tax + soli).toLocaleString('de-DE')} EUR`;
+}
+
+function calcUSt() {
+  const dir = document.getElementById('ustDirection').value;
+  const amount = parseFloat(document.getElementById('ustAmount').value) || 0;
+  const rate = parseFloat(document.getElementById('ustRate').value) / 100;
+  let netto, brutto, ust;
+  if (dir === 'netto2brutto') {
+    netto = amount; ust = Math.round(netto * rate * 100) / 100; brutto = netto + ust;
+  } else {
+    brutto = amount; netto = Math.round((brutto / (1 + rate)) * 100) / 100; ust = brutto - netto;
+  }
+  document.getElementById('ustResult').style.display = 'block';
+  document.getElementById('ustResultText').innerHTML =
+    `<div>Netto: <span class="big">${netto.toLocaleString('de-DE', {minimumFractionDigits:2})} EUR</span></div>` +
+    `<div class="calc-detail">USt (${(rate*100).toFixed(0)}%): ${ust.toLocaleString('de-DE', {minimumFractionDigits:2})} EUR</div>` +
+    `<div class="calc-detail">Brutto: ${brutto.toLocaleString('de-DE', {minimumFractionDigits:2})} EUR</div>`;
+}
+
+function calcKSt() {
+  const profit = parseFloat(document.getElementById('kstProfit').value) || 0;
+  const kst = Math.round(profit * 0.15);
+  const soli = Math.round(kst * 0.055);
+  const total = kst + soli;
+  document.getElementById('kstResult').style.display = 'block';
+  document.getElementById('kstResultText').innerHTML =
+    `<div>Korperschaftsteuer (15%): <span class="big">${kst.toLocaleString('de-DE')} EUR</span></div>` +
+    `<div class="calc-detail">Solidaritatszuschlag (5,5%): ${soli.toLocaleString('de-DE')} EUR</div>` +
+    `<div class="calc-detail">Gesamt (KSt + SolZ): ${total.toLocaleString('de-DE')} EUR</div>` +
+    `<div class="calc-detail">Effektiver Satz: 15,825%</div>`;
+}
+
+function calcGewSt() {
+  const ertrag = parseFloat(document.getElementById('gewstProfit').value) || 0;
+  const type = document.getElementById('gewstType').value;
+  const hebe = parseFloat(document.getElementById('gewstHebe').value) || 400;
+  const freibetrag = type === 'person' ? 24500 : 0;
+  const basis = Math.max(0, Math.floor(ertrag / 100) * 100 - freibetrag);
+  const messbetrag = Math.round(basis * 0.035);
+  const gewst = Math.round(messbetrag * hebe / 100);
+  const anrechnung = type === 'person' ? Math.round(messbetrag * 4) : 0;
+  document.getElementById('gewstResult').style.display = 'block';
+  document.getElementById('gewstResultText').innerHTML =
+    `<div>Gewerbesteuer: <span class="big">${gewst.toLocaleString('de-DE')} EUR</span></div>` +
+    `<div class="calc-detail">Gewerbeertrag nach Freibetrag: ${basis.toLocaleString('de-DE')} EUR</div>` +
+    `<div class="calc-detail">Steuermessbetrag (3,5%): ${messbetrag.toLocaleString('de-DE')} EUR</div>` +
+    `<div class="calc-detail">Hebesatz: ${hebe}%</div>` +
+    (type === 'person' ? `<div class="calc-detail">ESt-Anrechnung (§ 35 EStG, 4&times;Messbetrag): ${anrechnung.toLocaleString('de-DE')} EUR</div>` : '');
+}
+
+// ============ MOBILE MENU ============
+document.getElementById('menuBtn').addEventListener('click', () => {
+  document.getElementById('sidebarOverlay').classList.add('open');
+  document.getElementById('sidebar').classList.add('open');
+});
+function closeSidebarFn() {
+  document.getElementById('sidebarOverlay').classList.remove('open');
+  document.getElementById('sidebar').classList.remove('open');
+}
+document.getElementById('closeSidebar').addEventListener('click', closeSidebarFn);
+document.getElementById('sidebarOverlay').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeSidebarFn();
+});
+
+// ============ INIT ============
+buildNav();
+buildModuleGrid();
+updateProgress();
+navigateTo('home');
+</script>
+</body>
+</html>
